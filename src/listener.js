@@ -23,9 +23,11 @@ class Listener {
 	 */
 	debug_callback(str) {
 		if (window.DEBUG) {
-			/* eslint-disable no-control-regex */
-			const cleaned = str.replace(/[\x00\s]+$/g, "").trim();
-			/* eslint-enable */
+			let end = str.length;
+			while (end > 0 && (str.charCodeAt(end - 1) === 0 || /\s/.test(str[end - 1]))) {
+				end--;
+			}
+			const cleaned = str.slice(0, end);
 			this.logger(cleaned, "stomp");
 		}
 	}
